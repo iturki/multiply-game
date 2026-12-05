@@ -141,7 +141,7 @@ const Game = (() => {
 
     const q = s.qs[s.i];
     const answer = q.table * q.n;
-    const correct = !timedOut && parseInt(s.input, 10) === answer;
+    const correct = s.input !== '' && parseInt(s.input, 10) === answer;  // إجابة صحيحة مكتوبة تُحتسب حتى لو انتهى الوقت
 
     Store.recordAnswer(q.table, q.n, correct);
     s.points += correct ? 2 : -1;
