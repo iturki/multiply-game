@@ -123,18 +123,20 @@ html, body {
 /* ---------- نجوم الجداول ---------- */
 .tables-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 .table-tile {
   background: var(--card);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow: var(--shadow);
-  padding: 8px 2px;
-  text-align: center;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-.table-tile .tnum { font-size: 1.5rem; font-weight: bold; }
-.table-tile .stars { font-size: .85rem; letter-spacing: -1px; white-space: nowrap; }
+.table-tile .tnum { font-size: 1.9rem; font-weight: bold; min-width: 1.6em; text-align: center; }
+.table-tile .stars { font-size: clamp(2rem, 10vw, 2.6rem); line-height: 1.1; letter-spacing: -1px; white-space: nowrap; }
 .table-tile.off { opacity: .35; }
 .star-on { color: #ffb400; }
 .star-off { color: #d8d8e4; }
