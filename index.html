@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>جدول الضرب</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ============ الرئيسية ============ -->
+  <section id="screen-home" class="screen">
+    <header class="topbar">
+      <button id="btn-mute" class="icon-btn" aria-label="الصوت">🔊</button>
+      <h1 class="title">جدول الضرب</h1>
+      <button id="btn-settings" class="icon-btn" aria-label="الإعدادات">⚙️</button>
+    </header>
+
+    <p id="greeting" class="greeting"></p>
+
+    <div class="score-card">
+      <span class="label">مجموع النقاط</span>
+      <span id="overall-score" class="big-num">٠</span>
+    </div>
+
+    <button id="btn-start" class="btn btn-primary btn-huge">ابدأ</button>
+
+    <h2 class="section-title">نجومي في الجداول</h2>
+    <div id="tables-stars" class="tables-grid"></div>
+
+    <button id="btn-progress" class="btn btn-secondary">📊 تقدّمي</button>
+  </section>
+
+  <!-- ============ اللعب ============ -->
+  <section id="screen-game" class="screen hidden">
+    <header class="topbar">
+      <button id="btn-quit" class="icon-btn" aria-label="خروج">✖</button>
+      <div id="q-counter" class="q-counter"></div>
+      <div id="session-points" class="pill"></div>
+    </header>
+
+    <div class="timer"><div id="timer-bar" class="timer-bar"></div></div>
+    <div id="timer-text" class="timer-text"></div>
+
+    <div id="question" class="question"></div>
+    <div id="answer" class="answer-box"></div>
+    <div id="feedback" class="feedback"></div>
+
+    <div id="keypad" class="keypad"></div>
+  </section>
+
+  <!-- ============ النتيجة ============ -->
+  <section id="screen-result" class="screen hidden">
+    <h1 id="result-title" class="title result-title"></h1>
+    <div class="result-cards">
+      <div class="score-card"><span class="label">الإجابات الصحيحة</span><span id="result-correct" class="big-num"></span></div>
+      <div class="score-card"><span class="label">نقاط الجولة</span><span id="result-points" class="big-num"></span></div>
+      <div class="score-card"><span class="label">مجموع النقاط</span><span id="result-overall" class="big-num"></span></div>
+    </div>
+    <div id="result-stars" class="result-stars"></div>
+    <div class="row">
+      <button id="btn-again" class="btn btn-primary">🔁 العب مرة أخرى</button>
+      <button id="btn-result-home" class="btn btn-secondary">🏠 الرئيسية</button>
+    </div>
+  </section>
+
+  <!-- ============ التقدم ============ -->
+  <section id="screen-progress" class="screen hidden">
+    <header class="topbar">
+      <button class="icon-btn btn-home" aria-label="الرئيسية">→</button>
+      <h1 class="title">تقدّمي</h1>
+      <span class="icon-btn placeholder"></span>
+    </header>
+
+    <h2 class="section-title">دقّة كل عملية</h2>
+    <p class="hint">الصفوف: الجدول — الأعمدة: العدد المضروب فيه</p>
+    <div id="facts-grid" class="facts-grid"></div>
+    <div class="legend">
+      <span><i style="background:hsl(0,75%,75%)"></i> ضعيف</span>
+      <span><i style="background:hsl(60,75%,70%)"></i> متوسط</span>
+      <span><i style="background:hsl(120,55%,65%)"></i> ممتاز</span>
+      <span><i class="empty"></i> لم يُجرَّب</span>
+    </div>
+
+    <h2 class="section-title">آخر الجولات</h2>
+    <div id="history" class="history"></div>
+  </section>
+
+  <!-- ============ الرمز السري ============ -->
+  <section id="screen-pin" class="screen hidden">
+    <h1 id="pin-title" class="title"></h1>
+    <p id="pin-msg" class="hint"></p>
+    <div id="pin-question" class="question small hidden"></div>
+    <input id="pin-input" class="pin-input" type="password" inputmode="numeric" autocomplete="off">
+    <p id="pin-error" class="error"></p>
+    <div class="row">
+      <button id="pin-ok" class="btn btn-primary">موافق</button>
+      <button id="pin-cancel" class="btn btn-secondary">إلغاء</button>
+    </div>
+    <button id="pin-forgot" class="link-btn">نسيت الرمز؟</button>
+  </section>
+
+  <!-- ============ الإعدادات ============ -->
+  <section id="screen-settings" class="screen hidden">
+    <header class="topbar">
+      <span class="icon-btn placeholder"></span>
+      <h1 class="title">إعدادات الوالدين</h1>
+      <span class="icon-btn placeholder"></span>
+    </header>
+
+    <div class="card">
+      <label class="field-label" for="set-name">اسم الطفل (اختياري)</label>
+      <input id="set-name" class="text-input" type="text" maxlength="20">
+    </div>
+
+    <div class="card">
+      <div class="field-label">الجداول المطلوبة</div>
+      <div id="set-tables" class="tables-pick"></div>
+      <div class="row small-row">
+        <button id="set-all" class="btn btn-small">الكل</button>
+        <p id="set-tables-error" class="error"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="field-label" for="set-timer">وقت كل سؤال: <b id="set-timer-val"></b> ثانية</label>
+      <input id="set-timer" type="range" min="3" max="30" step="1">
+    </div>
+
+    <div class="card">
+      <button id="set-change-pin" class="btn btn-secondary">🔑 تغيير الرمز السري</button>
+      <button id="set-reset" class="btn btn-danger">🗑️ مسح التقدّم</button>
+    </div>
+
+    <button id="set-done" class="btn btn-primary">تم ✓</button>
+  </section>
+
+</main>
+
+<!-- نافذة التأكيد -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <p id="modal-text"></p>
+    <div class="row">
+      <button id="modal-ok" class="btn btn-primary"></button>
+      <button id="modal-cancel" class="btn btn-secondary"></button>
+    </div>
+  </div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/store.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
