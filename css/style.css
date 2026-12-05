@@ -167,9 +167,6 @@ html, body {
   padding: 18px 8px;
 }
 .question.small { font-size: 2rem; padding: 10px; }
-/* المعادلات تُكتب من اليسار إلى اليمين كما في كتب الرياضيات */
-.question, .frac { direction: ltr; unicode-bidi: isolate-override; }
-.frac { display: inline-block; }
 
 .answer-box {
   min-height: 72px;

@@ -209,7 +209,7 @@ const Game = (() => {
       c >= 5 ? 'جيد، استمر! 👍' :
       'لا بأس، تمرّن أكثر 💪';
 
-    $('result-correct').innerHTML = `<span class="frac">${ar(c)}<small style="font-size:1rem"> / ${ar(TOTAL)}</small></span>`;
+    $('result-correct').innerHTML = `${ar(c)}<small style="font-size:1rem"> / ${ar(TOTAL)}</small>`;
     $('result-points').innerHTML = signedHTML(done.points);
     $('result-overall').textContent = ar(Store.state.overall);
 

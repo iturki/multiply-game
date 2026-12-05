@@ -46,7 +46,7 @@ const Progress = (() => {
     const rows = sessions.map(x => `<tr>
         <td>${escapeHTML(formatDate(x.date))}</td>
         <td>${tablesLabel(x.tables)}</td>
-        <td><span class="frac">${ar(x.correct)} / ${ar(10)}</span></td>
+        <td>${ar(x.correct)} / ${ar(10)}</td>
         <td>${signedHTML(x.points)}</td>
       </tr>`).join('');
     $('history').innerHTML = `<table>
