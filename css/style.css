@@ -83,7 +83,7 @@ html, body {
 .btn-secondary { background: var(--secondary); }
 .btn-danger { background: var(--danger); }
 .btn-small { padding: 8px 14px; font-size: 1rem; background: var(--secondary); }
-.btn-huge { font-size: 2.2rem; padding: 22px; }
+.btn-huge { font-size: 3.4rem; padding: 40px 22px; border-radius: 28px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
 .link-btn {
