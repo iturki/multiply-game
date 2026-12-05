@@ -63,7 +63,7 @@ const Game = (() => {
     // كل العمليات الممكنة من الجداول المختارة، بترتيب عشوائي وبدون تكرار
     const pool = [];
     tables.forEach(t => { for (let n = 1; n <= 10; n++) pool.push({ table: t, n }); });
-    const qs = shuffle(pool).slice(0, TOTAL).map(q => ({ ...q, swap: Math.random() < 0.5 }));
+    const qs = shuffle(pool).slice(0, TOTAL);
 
     const starsBefore = {};
     Store.ALL_TABLES.forEach(t => { starsBefore[t] = Store.stars(t); });
@@ -82,8 +82,7 @@ const Game = (() => {
 
   function showQuestion() {
     const q = s.qs[s.i];
-    const [a, b] = q.swap ? [q.n, q.table] : [q.table, q.n];
-    $('question').textContent = `${ar(a)} × ${ar(b)} = ؟`;
+    $('question').textContent = `${ar(q.table)} × ${ar(q.n)} = ؟`;
     $('q-counter').textContent = `سؤال ${ar(s.i + 1)} من ${ar(TOTAL)}`;
     $('session-points').innerHTML = `${signedHTML(s.points)} نقطة`;
     $('feedback').textContent = '';
